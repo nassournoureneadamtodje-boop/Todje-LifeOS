@@ -1,0 +1,17 @@
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.backup.*
+*.before-*
+*.bak
+*.zip
+mail-config.json
+vapid.json
+account.json
+todje-private/
+backups/
+vendor/
+node_modules/
