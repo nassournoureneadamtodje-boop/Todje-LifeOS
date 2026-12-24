@@ -14,10 +14,14 @@ if (empty($_SESSION['authenticated'])) {
     <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Todje</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
-    <link rel="icon" href="assets/icons/icon-192.png">
-    <link rel="stylesheet" href="assets/css/app.css?v=dark2027">
+
+
+
+    <link rel="stylesheet" href="assets/css/app.css?v=<?= filemtime(__DIR__ . '/assets/css/app.css') ?>">
+
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
 </head>
 <body>
     <aside class="sidebar" id="sidebar">
@@ -38,10 +42,13 @@ if (empty($_SESSION['authenticated'])) {
         <section id="content"></section>
     </main>
 
-    <script src="assets/js/i18n.js?v=14"></script>
-    <script src="assets/js/preferences.js?v=1"></script>
-    <script src="assets/js/push.js?v=1"></script>
-    <script src="assets/js/sync-client.js?v=16"></script>
+    <script src="assets/js/i18n.js?v=<?= filemtime(__DIR__ . '/assets/js/i18n.js') ?>"></script>
+    <script src="assets/js/preferences.js?v=<?= filemtime(__DIR__ . '/assets/js/preferences.js') ?>"></script>
+    <script src="assets/js/push.js?v=<?= filemtime(__DIR__ . '/assets/js/push.js') ?>"></script>
+    <script>
+window.todjeAppVersion = <?= filemtime(__DIR__ . '/assets/js/app.js') ?>;
+</script>
+    <script src="assets/js/sync-client.js?v=<?= filemtime(__DIR__ . '/assets/js/sync-client.js') ?>"></script>
 </body>
 </html>
 

@@ -143,7 +143,7 @@
         }
 
         const script = document.createElement("script");
-        script.src = "assets/js/app.js?v=sync16";
+        script.src = "assets/js/app.js?v=" + window.todjeAppVersion;
         document.body.appendChild(script);
 
         window.addEventListener("online", flush);
