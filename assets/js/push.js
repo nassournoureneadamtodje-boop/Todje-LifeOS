@@ -44,14 +44,66 @@
             })
         });
 
-        if (!result.ok) {
-            throw new Error("Unable to update notification subscription.");
+        const data = await result.json();
+
+        if (!result.ok || !data.success) {
+            throw new Error(
+                data.message || "Notification request failed."
+            );
         }
 
-        return result.json();
+        return data;
     }
 
+
+    window.todjePushSupported = function () {
+        return "PushManager" in window &&
+               "Notification" in window &&
+               "serviceWorker" in navigator;
+    };
+
+    window.todjePushInstalled = function () {
+        return window.matchMedia(
+            "(display-mode: standalone)"
+        ).matches || navigator.standalone === true;
+    };
+
+    window.todjeIsIOS = function () {
+        return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === "MacIntel" &&
+             navigator.maxTouchPoints > 1);
+    };
+
+
+    window.todjeDevicePushStatus = async function () {
+
+        if (!todjePushSupported() ||
+            Notification.permission !== "granted") {
+            return false;
+        }
+
+        const registration =
+            await navigator.serviceWorker.getRegistration();
+
+        const subscription =
+            await registration?.pushManager.getSubscription();
+
+        if (!subscription) return false;
+
+        const result = await request("status", subscription);
+
+        return result.enabled === true;
+    };
+
+
     window.todjeEnablePush = async function () {
+
+        if (todjeIsIOS() && !todjePushInstalled()) {
+            throw new Error(
+                "Install TODJE on your Home Screen to enable notifications."
+            );
+        }
+
 
         if (!("PushManager" in window) ||
             !("Notification" in window) ||
@@ -59,7 +111,10 @@
             throw new Error("Background notifications are not supported.");
         }
 
-        const permission = await Notification.requestPermission();
+        const permission =
+            Notification.permission === "granted"
+                ? "granted"
+                : await Notification.requestPermission();
 
         if (permission !== "granted") {
             throw new Error("Notification permission was not granted.");
@@ -90,6 +145,33 @@
         );
 
         localStorage.setItem("todje-reminders","on");
+
+        return true;
+    };
+
+
+    window.todjeTestPush = async function () {
+
+        if (!("Notification" in window) ||
+            Notification.permission !== "granted") {
+            throw new Error(
+                "Allow notifications on this device first."
+            );
+        }
+
+        const registration =
+            await navigator.serviceWorker.getRegistration();
+
+        const subscription =
+            await registration?.pushManager.getSubscription();
+
+        if (!subscription) {
+            throw new Error(
+                "This device is not registered for notifications."
+            );
+        }
+
+        await request("test", subscription);
 
         return true;
     };

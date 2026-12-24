@@ -4642,45 +4642,57 @@ todjeNativeClock();
                     </div>`;
 
             case "Notifications":
-                return `
-                    <div class="sp-detail">
-                        <h3>Activity reminders</h3>
+    return `
+        <div class="sp-detail">
+            <h3>Notifications</h3>
 
-                        <label>Enable reminders</label>
+            <div style="
+                display:flex;
+                align-items:center;
+                gap:14px;
+                padding:18px 0;
+            ">
+                <div style="flex:1;min-width:0;">
+                    <div style="
+                        font-size:15px;
+                        font-weight:600;
+                    ">Activity notifications</div>
 
-                        <input type="checkbox"
-                            ${localStorage.getItem("todje-reminders")==="on"
-                                ?"checked":""}
-                            onchange="if(this.checked){
-                                todjeEnableNotifications();
-                            }else{
-                                todjeDisablePush().catch(error=>{alert(error.message);render();});
-                            }">
+                    <div style="
+                        font-size:12px;
+                        opacity:.65;
+                        margin-top:5px;
+                    ">Enable activity alerts on this device</div>
+                </div>
 
-                        <label>Remind me before</label>
+                <label style="
+                    position:relative;
+                    display:inline-block;
+                    width:48px;
+                    height:28px;
+                    flex-shrink:0;
+                    margin:0;
+                ">
+                    <input type="checkbox"
+                        id="todje-notification-switch"
+                        class="todje-modern-switch"
+                        aria-label="Activity notifications"
+                        disabled
+                        onchange="todjeToggleDeviceNotifications(this)">
 
-                        <select onchange="localStorage.setItem(
-                            'todje-reminder-minutes',this.value
-                        )">
-                            ${[5,10,15,30].map(n=>`
-                                <option value="${n}"
-                                    ${Number(localStorage.getItem(
-                                        "todje-reminder-minutes"
-                                    )||10)===n?"selected":""}>
-                                    ${n} minutes
-                                </option>
-                            `).join("")}
-                        </select>
+                    <span class="todje-switch-track"></span>
+                </label>
+            </div>
 
-                        <button class="sp-action"
-                            onclick="todjeTestNotification()">
-                            Send test notification
-                        </button>
-
-                        <p class="sp-note">
-                            Reminders currently require Todje to be running.
-                        </p>
-                    </div>`;
+            <p class="sp-note" style="
+                border-top:1px solid rgba(128,128,128,.18);
+                padding-top:16px;
+                line-height:1.6;
+            ">
+                Receive notifications when your scheduled
+                activities start, even when TODJE is closed.
+            </p>
+        </div>`;
 
 case "Appearance":
     return choices(
@@ -5846,7 +5858,7 @@ async function todjeNotify(title, body, tag) {
 
     await registration.showNotification(title, {
         body,
-        icon: "assets/icons/icon-192.png",
+        icon: "/assets/icons/todje-192-v3.png",
         tag
     });
 
@@ -5873,19 +5885,13 @@ todjeEnableNotifications = async function () {
 };
 
 todjeTestNotification = async function () {
-    try {
-        const sent = await todjeNotify(
-            "Todje",
-            "Your reminders are working.",
-            "todje-test"
-        );
 
-        if (!sent) {
-            alert("Enable notifications first.");
-        }
+    try {
+        await todjeTestPush();
     } catch (error) {
         alert(error.message);
     }
+
 };
 
 let todjeReminderBusy = false;
@@ -5908,7 +5914,7 @@ async function todjeCheckReminders() {
         const date = dateKey(now);
 
         const minutes = Number(
-            localStorage.getItem("todje-reminder-minutes") || 10
+            localStorage.getItem("todje-reminder-minutes") || 0
         );
 
         const sentKey = "todje-reminders-sent:" + date;
@@ -6122,3 +6128,124 @@ todjeEnableNotifications = async function () {
 
     render();
 };
+
+
+/* TODJE DEVICE NOTIFICATION CONTROLLER */
+
+window.todjeToggleDeviceNotifications = async function (control) {
+
+    const enabled = control.checked;
+    control.disabled = true;
+
+    try {
+
+        if (enabled) {
+            await todjeEnablePush();
+        } else {
+            await todjeDisablePush();
+        }
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        await todjeRefreshNotificationSwitch();
+    }
+};
+
+window.todjeRefreshNotificationSwitch = async function () {
+
+    const control = document.getElementById(
+        "todje-notification-switch"
+    );
+
+    if (!control) return;
+
+    try {
+        control.checked = await todjeDevicePushStatus();
+    } catch (error) {
+        control.checked = false;
+        console.error(error);
+    } finally {
+        control.disabled = false;
+    }
+};
+
+const todjeNotificationObserver = new MutationObserver(() => {
+
+    const control = document.getElementById(
+        "todje-notification-switch"
+    );
+
+    if (control && !control.dataset.initialized) {
+        control.dataset.initialized = "1";
+        todjeRefreshNotificationSwitch();
+    }
+});
+
+todjeNotificationObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+});
+
+todjeRefreshNotificationSwitch();
+
+window.addEventListener(
+    "focus",
+    todjeRefreshNotificationSwitch
+);
+
+(function installNotificationSwitchStyle() {
+    const style = document.createElement("style");
+    style.textContent = `
+        .todje-modern-switch {
+            position:absolute !important;
+            inset:0 !important;
+            width:100% !important;
+            height:100% !important;
+            opacity:0 !important;
+            margin:0 !important;
+            z-index:2;
+            cursor:pointer;
+        }
+
+        .todje-switch-track {
+            position:absolute;
+            inset:0;
+            background:#9ca3af;
+            border-radius:30px;
+            transition:background .2s ease;
+            pointer-events:none;
+        }
+
+        .todje-switch-track::before {
+            content:"";
+            position:absolute;
+            width:22px;
+            height:22px;
+            left:3px;
+            top:3px;
+            border-radius:50%;
+            background:#fff;
+            box-shadow:0 1px 4px rgba(0,0,0,.15);
+            transition:transform .2s ease;
+        }
+
+        .todje-modern-switch:checked + .todje-switch-track {
+            background:#2563eb;
+        }
+
+        .todje-modern-switch:checked + .todje-switch-track::before {
+            transform:translateX(20px);
+        }
+
+        .todje-modern-switch:disabled + .todje-switch-track {
+            opacity:.5;
+        }
+
+        .todje-modern-switch:focus-visible + .todje-switch-track {
+            outline:2px solid #2563eb;
+            outline-offset:3px;
+        }
+    `;
+    document.head.appendChild(style);
+})();

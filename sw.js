@@ -19,8 +19,8 @@ self.addEventListener("push", event => {
             payload.title || "Todje",
             {
                 body: payload.body || "You have an upcoming activity.",
-                icon: "assets/icons/icon-192.png",
-                badge: "assets/icons/icon-192.png",
+                icon: "/assets/icons/todje-192-v3.png",
+                badge: "/assets/icons/todje-192-v3.png",
                 tag: payload.tag || "todje-reminder",
                 renotify: false
             }

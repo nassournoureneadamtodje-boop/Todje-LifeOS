@@ -25,20 +25,19 @@
                 "24": "24-hour"
             }
         },
-        notifications: {
-            key: "todje-reminders",
-            values: {
-                "0": "off",
-                "1": "on"
-            }
-        },
         reminder_minutes: {
             key: "todje-reminder-minutes",
             values: {
+                "0": "0",
                 "5": "5",
                 "10": "10",
                 "15": "15",
-                "30": "30"
+                "30": "30",
+                "60": "60",
+                "300": "300",
+                "480": "480",
+                "600": "600",
+                "1440": "1440"
             }
         }
     };

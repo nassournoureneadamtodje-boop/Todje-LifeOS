@@ -92,6 +92,126 @@ if (!$allowed ||
     push_reply(['success'=>false],422);
 }
 
+
+
+if (($input['action'] ?? '') === 'status') {
+
+    $stmt = $db->prepare("
+        SELECT COUNT(*)
+        FROM push_subscriptions
+        WHERE user_id=? AND endpoint=? AND enabled=1
+    ");
+
+    $stmt->execute([$id,$endpoint]);
+
+    push_reply([
+        'success'=>true,
+        'enabled'=>(bool)$stmt->fetchColumn()
+    ]);
+}
+
+if (($input['action'] ?? '') === 'test') {
+
+    $stmt = $db->prepare("
+        SELECT * FROM push_subscriptions
+        WHERE user_id=? AND endpoint=? AND enabled=1
+    ");
+
+    $stmt->execute([$id,$endpoint]);
+
+    $device = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$device) {
+        push_reply([
+            'success'=>false,
+            'message'=>'This device is not registered.'
+        ],404);
+    }
+
+    $lastTest = (int)($_SESSION['last_push_test'] ?? 0);
+
+    if (time() - $lastTest < 30) {
+        push_reply([
+            'success'=>false,
+            'message'=>'Please wait 30 seconds before testing again.'
+        ],429);
+    }
+
+    $_SESSION['last_push_test'] = time();
+
+    try {
+
+        require_once todje_private_path(
+            'notifications/vendor/autoload.php'
+        );
+
+        $keys = json_decode(
+            file_get_contents(
+                todje_private_path('notifications/vapid.json')
+            ),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        $webPush = new \Minishlink\WebPush\WebPush([
+            'VAPID'=>$keys
+        ]);
+
+        $subscription =
+            \Minishlink\WebPush\Subscription::create([
+                'endpoint'=>$device['endpoint'],
+                'publicKey'=>$device['public_key'],
+                'authToken'=>$device['auth_token'],
+                'contentEncoding'=>'aes128gcm'
+            ]);
+
+        $payload = json_encode([
+            'title'=>'TODJE',
+            'body'=>'Your activity notifications are working.',
+            'tag'=>'todje-test-'.time()
+        ]);
+
+        $report = $webPush->sendOneNotification(
+            $subscription,
+            $payload,
+            ['TTL'=>300]
+        );
+
+        if (!$report->isSuccess()) {
+
+            if ($report->isSubscriptionExpired()) {
+                $stmt = $db->prepare("
+                    UPDATE push_subscriptions
+                    SET enabled=0
+                    WHERE id=? AND user_id=?
+                ");
+
+                $stmt->execute([$device['id'],$id]);
+            }
+
+            push_reply([
+                'success'=>false,
+                'message'=>'Push delivery failed. Reconnect this device.'
+            ],502);
+        }
+
+        push_reply([
+            'success'=>true,
+            'message'=>'Test accepted by push service.'
+        ]);
+
+    } catch (Throwable $e) {
+
+        error_log('TODJE push test failed.');
+
+        push_reply([
+            'success'=>false,
+            'message'=>'Notification service unavailable.'
+        ],500);
+    }
+}
+
 $public = $input['keys']['p256dh'] ?? '';
 $auth = $input['keys']['auth'] ?? '';
 

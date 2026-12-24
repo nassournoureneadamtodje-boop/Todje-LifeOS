@@ -26,7 +26,10 @@ if ($method === 'GET') {
 
     $stmt = $db->prepare("
         SELECT language, appearance, time_format,
-               notifications, reminder_minutes, initialized
+               notifications,
+        CASE WHEN reminder_minutes IN (0,5,10,15,30,60,300,480,600,1440)
+        THEN reminder_minutes ELSE 0 END AS reminder_minutes,
+        initialized
         FROM user_preferences WHERE user_id = ?
     ");
 
@@ -61,7 +64,7 @@ $allowed = [
     'appearance'=>['light','dark'],
     'time_format'=>['12','24'],
     'notifications'=>[0,1],
-    'reminder_minutes'=>[5,10,15,30]
+    'reminder_minutes'=>[0,5,10,15,30,60,300,480,600,1440]
 ];
 
 $fields = [];

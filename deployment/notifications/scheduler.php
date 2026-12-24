@@ -5,7 +5,7 @@ if (PHP_SAPI !== 'cli') exit;
 $root = getenv('TODJE_APP_DIR');
 
 if (!$root) {
-    $root = dirname(__DIR__, 2).'/htdocs/ProgressOS';
+    $root = dirname(__DIR__, 2).'/www/todje';
 }
 
 require $root.'/config/database.php';
@@ -86,7 +86,6 @@ $rows = $db->query("
     JOIN user_data d ON d.user_id=s.user_id
     JOIN user_preferences p ON p.user_id=s.user_id
     WHERE s.enabled=1
-    AND p.notifications=1
     AND u.status='active'
 ")->fetchAll();
 
@@ -102,18 +101,15 @@ foreach ($rows as $row) {
 
         $dates = [
             $local->format('Y-m-d'),
-            $local->modify('+1 day')->format('Y-m-d')
+            $local->modify('+1 day')->format('Y-m-d'),
+            $local->modify('+2 days')->format('Y-m-d')
         ];
 
         $data = json_decode($row['payload'],true);
 
         if (!is_array($data)) continue;
 
-        $minutes = (int)$row['reminder_minutes'];
-
-        if (!in_array($minutes,[5,10,15,30],true)) {
-            $minutes = 10;
-        }
+        $minutes = 0;
 
         foreach ($dates as $date) {
             foreach (scheduledItems($data,$date) as $item) {
@@ -131,8 +127,10 @@ foreach ($rows as $row) {
 
                 $timestamp = $activityTime->getTimestamp();
 
-                if ($timestamp < $now ||
-                    $timestamp-$now > $minutes*60) continue;
+                $due = $timestamp - ($minutes * 60);
+
+                if ($now < $due ||
+                    $now >= $due + 300) continue;
 
                 $key = hash('sha256',$item['_key'].':'.$date);
 
@@ -174,15 +172,17 @@ foreach ($rows as $row) {
                     ]);
 
                     $payload = json_encode([
-                        'title'=>'Todje',
-                        'body'=>'Upcoming activity at '.$start,
+                        'title'=>'TODJE',
+                        'body'=>$minutes === 0
+                            ? (string)($item['title'] ?? $item['name'] ?? 'Activity').' starts now.'
+                            : 'Upcoming activity at '.$start,
                         'tag'=>'todje-'.$key.'-'.$timestamp
                     ]);
 
                     $report = $webPush->sendOneNotification(
                         $subscription,
                         $payload,
-                        ['TTL'=>max(1,$timestamp-time())]
+                        ['TTL'=>300]
                     );
 
                     if ($report->isSuccess()) {
