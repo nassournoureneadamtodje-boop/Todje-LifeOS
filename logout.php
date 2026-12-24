@@ -44,6 +44,8 @@ setcookie(session_name(), '', [
     'samesite' => 'Strict'
 ]);
 
+todje_remember_clear();
+
 session_destroy();
 
 $destination = $_POST['destination'] ?? 'home';

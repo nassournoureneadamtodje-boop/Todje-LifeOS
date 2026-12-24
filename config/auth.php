@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__.'/database.php';
+require_once __DIR__.'/remember.php';
 
 ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
@@ -14,6 +15,8 @@ session_set_cookie_params([
 ]);
 
 session_start();
+
+todje_remember_restore();
 
 header('Cache-Control: no-store, private');
 
@@ -44,7 +47,11 @@ function todje_user(): ?array
         SET last_seen = CURRENT_TIMESTAMP
         WHERE id = ? AND user_id = ?
         AND revoked = 0
-        AND last_seen > datetime('now', '-7 days')
+        AND (
+            (remember_expires IS NULL
+             AND last_seen > datetime('now', '-7 days'))
+            OR remember_expires > CAST(strftime('%s','now') AS INTEGER)
+        )
     ");
 
     $check->execute([
@@ -70,5 +77,9 @@ function todje_security_log($userId, $action): void
 }
 
 if (!empty($_SESSION['authenticated']) && !todje_user()) {
-    unset($_SESSION['authenticated'], $_SESSION['user_id']);
+    unset($_SESSION['authenticated'],
+          $_SESSION['user_id'],
+          $_SESSION['tracking_id']);
+
+    todje_remember_clear();
 }

@@ -59,6 +59,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     session_regenerate_id(true);
     $_SESSION['verification_user_id'] = (int)$user['id'];
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    require_once __DIR__.'/config/verification.php';
+
+    try {
+        $check = $db->prepare("
+            SELECT expires_at, token_hash, attempts
+            FROM email_verifications
+            WHERE user_id = ?
+        ");
+
+        $check->execute([(int)$user['id']]);
+        $verification = $check->fetch();
+
+        if (
+            !$verification ||
+            (int)$verification['expires_at'] <= time() ||
+            empty($verification['token_hash']) ||
+            (int)$verification['attempts'] >= 5
+        ) {
+            $_SESSION['verification_notice'] =
+                todje_issue_code((int)$user['id'])
+                ? 'A new verification email has been sent.'
+                : 'Unable to send a new email. Please try resending later.';
+        }
+
+    } catch (Throwable $e) {
+        $_SESSION['verification_notice'] =
+            'Email temporarily unavailable. Please try again.';
+    }
+
     header('Location: verify-email.php');
     exit;
 }
@@ -81,6 +110,11 @@ session_regenerate_id(true);
                     $user['id']
                 ]);
                 $_SESSION['csrf'] = bin2hex(random_bytes(32));
+
+                todje_remember_issue(
+                    $_SESSION['tracking_id'],
+                    (int)$user['id']
+                );
 
                 todje_security_log($user['id'], 'LOGIN_SUCCESS');
 
@@ -111,7 +145,11 @@ session_regenerate_id(true);
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in - Todje</title>
 <link rel="stylesheet" href="assets/css/auth.css?v=7">
-<script src="assets/js/auth-appearance.js?v=1"></script></head>
+<script src="assets/js/auth-appearance.js?v=1"></script>
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+</head>
 <body class="login-page">
 
 <div class="login-card">

@@ -46,6 +46,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
 
+            $stmt = $db->prepare("
+                SELECT id, status, password_hash
+                FROM users
+                WHERE email = ?
+            ");
+
+            $stmt->execute([$email]);
+            $existing = $stmt->fetch();
+
+            if ($existing) {
+
+                $identifier = hash(
+                    'sha256',
+                    $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+                );
+
+                $limit = $db->prepare("
+                    SELECT COUNT(*) FROM login_attempts
+                    WHERE identifier = ?
+                    AND attempted_at > datetime('now', '-15 minutes')
+                ");
+
+                $limit->execute([$identifier]);
+
+                if ((int)$limit->fetchColumn() >= 10) {
+                    http_response_code(429);
+                    exit('Too many attempts. Try again in 15 minutes.');
+                }
+
+
+                if ($existing['status'] === 'pending'
+                    && password_verify(
+                        $password,
+                        $existing['password_hash']
+                    )) {
+
+                    session_regenerate_id(true);
+
+                    $_SESSION['verification_user_id'] =
+                        (int)$existing['id'];
+
+                    $_SESSION['csrf'] =
+                        bin2hex(random_bytes(32));
+
+                    try {
+                        todje_issue_code((int)$existing['id']);
+                    } catch (Throwable $mailError) {
+                        error_log('Verification email failed.');
+                    }
+
+                    header('Location: verify-email.php');
+                    exit;
+                }
+
+                $attempt = $db->prepare("
+                    INSERT INTO login_attempts(identifier)
+                    VALUES (?)
+                ");
+
+                $attempt->execute([$identifier]);
+
+                sleep(1);
+
+                $error = 'Unable to register. Try signing in or recovering your password.';
+
+            } else {
+
             $db->beginTransaction();
 
             $stmt = $db->prepare("
@@ -109,6 +176,8 @@ try {
 header('Location: verify-email.php');
             exit;
 
+            }
+
         } catch (Throwable $e) {
 
             if ($db->inTransaction()) {
@@ -129,7 +198,11 @@ header('Location: verify-email.php');
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create account - Todje</title>
 <link rel="stylesheet" href="assets/css/auth.css?v=7">
-<script src="assets/js/auth-appearance.js?v=1"></script></head>
+<script src="assets/js/auth-appearance.js?v=1"></script>
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+</head>
 
 <body class="login-page">
 

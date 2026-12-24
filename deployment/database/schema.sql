@@ -25,7 +25,7 @@ CREATE TABLE user_preferences (
     time_format TEXT DEFAULT '24',
     timezone TEXT DEFAULT 'Africa/Kigali',
     week_start TEXT DEFAULT 'Monday',
-    notifications INTEGER DEFAULT 0, reminder_minutes INTEGER NOT NULL DEFAULT 10, initialized INTEGER NOT NULL DEFAULT 0,
+    notifications INTEGER DEFAULT 0, reminder_minutes INTEGER NOT NULL DEFAULT 300, initialized INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
@@ -35,6 +35,8 @@ CREATE TABLE user_sessions (
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     last_seen TEXT DEFAULT CURRENT_TIMESTAMP,
     revoked INTEGER DEFAULT 0,
+    remember_hash TEXT,
+    remember_expires INTEGER,
     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
@@ -55,6 +57,7 @@ CREATE TABLE login_attempts (
 CREATE TABLE email_verifications (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     code_hash TEXT NOT NULL,
+    token_hash TEXT,
     expires_at INTEGER NOT NULL,
     attempts INTEGER NOT NULL DEFAULT 0,
     sent_at INTEGER NOT NULL,

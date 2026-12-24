@@ -20,7 +20,8 @@ if (!$email) {
     exit;
 }
 
-$message = '';
+$message = $_SESSION['verification_notice'] ?? '';
+unset($_SESSION['verification_notice']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -130,6 +131,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Verify email - Todje</title>
 <link rel="stylesheet" href="assets/css/auth.css?v=9">
 <script src="assets/js/auth-appearance.js?v=1"></script>
+
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
 </head>
 <body class="login-page">
 

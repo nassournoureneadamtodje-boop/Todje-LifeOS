@@ -50,7 +50,6 @@ function todje_send_email(
         error_log('Brevo HTTP error: '.$status.' - '.str_replace($config['api_key'], '[REDACTED]', (string)$response));
     }
 
-    curl_close($curl);
 
     return $response !== false &&
            $status >= 200 &&

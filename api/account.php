@@ -35,7 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         SELECT COUNT(*) FROM user_sessions
         WHERE user_id = ?
         AND revoked = 0
-        AND last_seen > datetime('now', '-7 days')
+        AND (
+            (remember_expires IS NULL
+             AND last_seen > datetime('now', '-7 days'))
+            OR remember_expires > CAST(strftime('%s','now') AS INTEGER)
+        )
     ");
 
     $sessions->execute([$user['id']]);
@@ -164,6 +168,11 @@ $revoke->execute([
 todje_security_log($user['id'], 'PASSWORD_CHANGED');
 
 session_regenerate_id(true);
+
+todje_remember_issue(
+    $_SESSION['tracking_id'],
+    (int)$user['id']
+);
 
 reply([
     'success' => true,
