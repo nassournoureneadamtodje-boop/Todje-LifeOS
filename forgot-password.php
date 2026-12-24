@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $stmt = $db->prepare("
                         SELECT id FROM users
-                        WHERE email=? AND status='active'
+                        WHERE email=? AND status IN ('active','pending')
                     ");
                     $stmt->execute([$email]);
                     $id = $stmt->fetchColumn();
@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt = $db->prepare("
                         UPDATE users
                         SET password_hash=?,updated_at=CURRENT_TIMESTAMP
-                        WHERE id=? AND status='active'
+                        WHERE id=? AND status IN ('active','pending')
                     ");
                     $stmt->execute([
                         password_hash($password,PASSWORD_DEFAULT),$id
@@ -234,6 +234,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Reset password - Todje</title>
 <link rel="stylesheet" href="assets/css/auth.css?v=10">
 <script src="assets/js/auth-appearance.js?v=1"></script>
+
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
 </head>
 <body class="login-page">
 <div class="login-card">
