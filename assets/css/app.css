@@ -4599,7 +4599,7 @@ html.todje-dark,
         display:grid;
         grid-template-columns:repeat(5,minmax(0,1fr));
 
-        background:rgba(255,255,255,.96);
+        background:rgba(255,255,255,.35);
         border-top:1px solid #e5e7eb;
 
         padding:12px 6px
@@ -4647,7 +4647,7 @@ html.todje-dark,
     }
 
     .todje-dark #todje-mobile-nav{
-        background:rgba(18,18,20,.97);
+        background:rgba(18,18,20,.40);
         border-top-color:#303035;
     }
 
@@ -5381,5 +5381,75 @@ html.todje-dark :is(
     .account-menu
 ) :is(button,a):last-child {
     color: #f87171 !important;
+}
+
+
+/* Todje iPhone glass navigation */
+@media (max-width: 768px) {
+
+    #todje-mobile-nav {
+        background: rgba(255,255,255,0.72) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border-top: 1px solid rgba(148,163,184,0.20);
+    }
+
+    .todje-dark #todje-mobile-nav {
+        background: rgba(20,24,33,0.72) !important;
+    }
+
+    input[type="date"] {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        -webkit-appearance: none;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+        text-align: left;
+    }
+}
+
+
+
+/* TODJE GLASS NAVIGATION FINAL */
+@media (max-width: 768px) {
+
+    html body #todje-mobile-nav {
+        background: rgba(255,255,255,.35) !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+        backdrop-filter: blur(22px) saturate(180%) !important;
+        border-top: 1px solid rgba(148,163,184,.18) !important;
+        box-shadow: 0 -4px 24px rgba(0,0,0,.04);
+    }
+
+    html.todje-dark body #todje-mobile-nav,
+    html body.todje-dark #todje-mobile-nav {
+        background: rgba(18,18,20,.40) !important;
+    }
+}
+
+/* TODJE FULL TRANSPARENT NAVIGATION */
+@media (max-width: 768px) {
+
+    html body #todje-mobile-nav,
+    html.todje-dark body #todje-mobile-nav,
+    html body.todje-dark #todje-mobile-nav {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #todje-mobile-nav::before,
+    #todje-mobile-nav::after {
+        display: none !important;
+    }
 }
 

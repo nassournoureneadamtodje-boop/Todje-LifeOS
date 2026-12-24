@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8faff">
 <title>Todje</title>
-<link rel="icon" href="assets/icons/icon-192.png">
+
 
 <style>
 *{
@@ -187,7 +187,11 @@ header{
     }
 }
 </style>
-<link rel="stylesheet" href="assets/css/auth.css?v=8"><script src="assets/js/auth-appearance.js?v=1"></script></head>
+<link rel="stylesheet" href="assets/css/auth.css?v=8"><script src="assets/js/auth-appearance.js?v=1"></script>
+<link rel="manifest" href="/manifest.json?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
+<link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+</head>
 
 <body>
 
