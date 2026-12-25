@@ -202,13 +202,66 @@ header('Location: verify-email.php');
 <link rel="manifest" href="/manifest.json?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
 <link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+
+<style>
+.todje-back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
+    transition: opacity .2s;
+}
+
+.todje-back-home:hover {
+    opacity: .7;
+}
+
+.todje-back-home span:first-child {
+    font-size: 20px;
+}
+</style>
+
+
+
+<style id="todje-back-navigation">
+.todje-back-home {
+    display: block;
+    text-align: center;
+    margin: 24px auto 0;
+    padding: 10px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+}
+
+.todje-back-home:hover {
+    color: #2563eb;
+}
+
+.todje-dark .todje-back-home {
+    color: #94a3b8;
+}
+</style>
 </head>
 
 <body class="login-page">
 
+
+
+
 <div class="login-card">
 
-    <a class="brand" href="home.php">
+    
+
+
+<a class="brand" href="home.php">
         <img src="assets/icons/icon-192.png" alt="">
         Todje
     </a>
@@ -260,11 +313,15 @@ header('Location: verify-email.php');
         <span data-i18n>Already have an account?</span>
         <a href="login.php" data-i18n>Sign in</a>
     </div>
+<a class="todje-back-home" href="home.php"
+   data-i18n>Back to home</a>
 
 </div>
 
 <script src="assets/js/i18n.js?v=5"></script>
 <script src="assets/js/auth-language.js?v=2"></script>
+
+
 
 </body>
 </html>

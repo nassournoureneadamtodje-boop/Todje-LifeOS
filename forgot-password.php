@@ -238,8 +238,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="manifest" href="/manifest.json?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
 <link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+
+<style id="todje-back-navigation">
+.todje-back-arrow {
+    position: fixed;
+    top: max(22px, env(safe-area-inset-top));
+    left: max(22px, env(safe-area-inset-left));
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #0f172a;
+    border-radius: 50%;
+    text-decoration: none;
+    z-index: 100;
+    transition: background .2s, transform .2s;
+}
+
+.todje-back-arrow:hover {
+    background: #e2e8f0;
+}
+
+.todje-back-arrow:active {
+    transform: scale(.92);
+}
+
+.todje-back-arrow:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
+}
+
+.todje-dark .todje-back-arrow {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+body.login-page {
+    padding-top: 80px;
+}
+</style>
 </head>
 <body class="login-page">
+
+<a class="todje-back-arrow" href="login.php"
+   aria-label="Back to sign in">
+    <svg width="22" height="22" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+</a>
+
 <div class="login-card">
 
 <a class="brand" href="home.php">

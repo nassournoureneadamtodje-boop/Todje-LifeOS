@@ -2,262 +2,284 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8faff">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Todje</title>
 
-
-<style>
-*{
-    box-sizing:border-box;
-}
-
-body{
-    margin:0;
-    background:#f8faff;
-    color:#0f172a;
-    font-family:Inter,-apple-system,BlinkMacSystemFont,
-        "Segoe UI",sans-serif;
-}
-
-.home{
-    position:relative;
-    min-height:100dvh;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-}
-
-header{
-    position:relative;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:28px 6%;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:28px;
-    font-weight:750;
-    letter-spacing:-1px;
-}
-
-.brand img{
-    width:40px;
-    height:40px;
-    border-radius:10px;
-}
-
-.signin{
-    color:#0f172a;
-    font-size:14px;
-    font-weight:600;
-    text-decoration:none;
-}
-
-.hero{
-    position:relative;
-    z-index:2;
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:40px 24px 200px;
-}
-
-.hero h1{
-    font-size:clamp(48px,7vw,100px);
-    letter-spacing:-.055em;
-    line-height:1.06;
-    margin:0;
-    font-weight:750;
-}
-
-.hero h1 span{
-    color:#2563eb;
-}
-
-.hero p{
-    color:#64748b;
-    font-size:17px;
-    margin:25px 0 35px;
-}
-
-.get-started{
-    display:inline-flex;
-    align-items:center;
-    gap:25px;
-    padding:16px 30px;
-    border-radius:40px;
-    background:#163dba;
-    color:white;
-    text-decoration:none;
-    font-size:15px;
-    font-weight:600;
-    transition:transform .2s,background .2s;
-}
-
-.get-started:hover{
-    background:#2563eb;
-    transform:translateY(-3px);
-}
-
-.wave{
-    position:absolute;
-    bottom:-40px;
-    left:-50%;
-    width:200%;
-    height:32vh;
-    pointer-events:none;
-    animation:flow 9s ease-in-out infinite alternate;
-}
-
-.wave.second{
-    bottom:-75px;
-    opacity:.45;
-    animation-duration:14s;
-    animation-direction:alternate-reverse;
-}
-
-@keyframes flow{
-    from{
-        transform:translateX(-12%) translateY(15px);
-    }
-    to{
-        transform:translateX(12%) translateY(-12px);
-    }
-}
-
-@media(max-width:600px){
-    header{
-        padding:22px;
-    }
-
-    .brand{
-        font-size:24px;
-    }
-
-    .brand img{
-        width:34px;
-        height:34px;
-    }
-
-    .hero{
-        padding-bottom:150px;
-    }
-
-    .hero p{
-        font-size:15px;
-    }
-
-    .wave{
-        height:25vh;
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    .wave{
-        animation:none;
-    }
-}
-</style>
-<style>
-.wave{
-    animation: continuousWave 5s ease-in-out infinite alternate !important;
-    animation-play-state: running !important;
-    will-change: transform;
-}
-
-.wave.second{
-    animation: continuousWave 8s ease-in-out infinite alternate-reverse !important;
-}
-
-@keyframes continuousWave{
-    0%{
-        transform: translateX(-18%) translateY(25px);
-    }
-    100%{
-        transform: translateX(18%) translateY(-30px);
-    }
-}
-</style>
-<link rel="stylesheet" href="assets/css/auth.css?v=8"><script src="assets/js/auth-appearance.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/auth.css?v=8">
+<script src="assets/js/auth-appearance.js?v=1"></script>
 <link rel="manifest" href="/manifest.json?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
 <link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body.todje-welcome {
+    margin: 0;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: Inter, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.welcome-screen {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    padding-top: max(28px, env(safe-area-inset-top));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.welcome-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.logo-container {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    margin-bottom: 38px;
+}
+
+.logo-container img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+.logo-shadow {
+    position: absolute;
+    bottom: -16px;
+    left: 24%;
+    width: 52%;
+    height: 10px;
+    background: rgba(37,99,235,.16);
+    filter: blur(7px);
+    border-radius: 50%;
+    animation: shadowMove 4s ease-in-out infinite;
+}
+
+.welcome-content h1 {
+    margin: 0;
+    font-size: clamp(30px, 8vw, 40px);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.15;
+}
+
+.welcome-content h1 span {
+    display: block;
+    animation: reveal .9s ease both;
+}
+
+.welcome-content h1 .accent {
+    color: #2563eb;
+    animation-delay: .2s;
+}
+
+.welcome-content p {
+    margin: 20px 0 0;
+    color: #64748b;
+    font-size: 15px;
+    animation: reveal .9s .4s both;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: reveal .9s .6s both;
+}
+
+.welcome-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 16px;
+    transition: transform .2s, background .2s;
+}
+
+.welcome-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.welcome-primary:hover {
+    background: #1d4ed8;
+}
+
+.welcome-secondary {
+    color: #2563eb;
+}
+
+.welcome-actions a:active {
+    transform: scale(.97);
+}
+
+.welcome-actions a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-12px) scale(1.035);
+    }
+}
+
+@keyframes shadowMove {
+    0%, 100% {
+        transform: scale(1);
+        opacity: .7;
+    }
+    50% {
+        transform: scale(.75);
+        opacity: .3;
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-screen * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+
+
+
+<style id="todje-progress-motion">
+
+body.todje-welcome .logo-container img {
+    animation: todjeProgress 4s infinite !important;
+    animation-play-state: running !important;
+    transform-origin: center;
+    will-change: transform;
+}
+
+@keyframes todjeProgress {
+    0%, 100% {
+        transform: rotate(-15deg);
+    }
+    50% {
+        transform: rotate(15deg);
+    }
+}
+
+body.todje-welcome .logo-shadow {
+    animation: progressShadow 4s infinite !important;
+}
+
+@keyframes progressShadow {
+    0%, 100% {
+        opacity: .6;
+        transform: scale(1);
+    }
+    50%, 75% {
+        opacity: .2;
+        transform: scale(.65);
+    }
+}
+
+</style>
+
+
+<style id="todje-logo-shadow">
+body.todje-welcome .logo-container {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 28px;
+}
+
+body.todje-welcome .logo-container img {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(4px 12px 9px rgba(15,23,42,.30));
+}
+
+body.todje-welcome .logo-shadow {
+    display: none;
+}
+</style>
+
 </head>
 
-<body>
+<body class="todje-welcome">
 
-<div class="home">
+<main class="welcome-screen">
 
-    <header>
-        <div class="brand">
-            <img src="assets/icons/icon-192.png" alt="">
-            Todje
+    <section class="welcome-content">
+
+        <div class="logo-container">
+            <div class="logo-shadow" aria-hidden="true"></div>
+            <img src="assets/icons/todje-transparent.png"
+                 alt="Todje"
+                 width="108"
+                 height="108">
         </div>
 
-        <a class="signin" href="login.php">
-            <span data-i18n>Sign in</span> &#8599;
-        </a>
-    </header>
-
-    <section class="hero">
-
         <h1>
-            <span data-i18n style="color:inherit">Small steps.</span><br>
-            <span data-i18n>Great things.</span>
+            <span data-i18n>Master your time</span>
+            <span class="accent" data-i18n>Transform your life</span>
         </h1>
 
-        <p data-i18n>Make every day count.</p>
-
-        <a class="get-started" href="login.php">
-            <span data-i18n>Get started</span> <span>&#8594;</span>
-        </a>
+        <p data-i18n>Organize your days, build lasting habits and turn your ambitions into achievements.</p>
 
     </section>
 
-    <svg class="wave second"
-        viewBox="0 0 1000 220"
-        preserveAspectRatio="none"
-        aria-hidden="true">
+    <div class="welcome-actions">
 
-        <path d="M0 100 Q125 0 250 100
-            T500 100 T750 100 T1000 100
-            V220 H0Z"
-            fill="#93c5fd"/>
-    </svg>
+        <a class="welcome-primary" href="register.php">
+            <span data-i18n>Get started</span>
+        </a>
 
-    <svg class="wave"
-        viewBox="0 0 1000 220"
-        preserveAspectRatio="none"
-        aria-hidden="true">
+        <a class="welcome-secondary" href="login.php">
+            <span data-i18n>Sign in</span>
+        </a>
 
-        <defs>
-            <linearGradient id="blue">
-                <stop stop-color="#dbeafe"/>
-                <stop offset=".5" stop-color="#2563eb"/>
-                <stop offset="1" stop-color="#93c5fd"/>
-            </linearGradient>
-        </defs>
+    </div>
 
-        <path d="M0 130 Q125 30 250 130
-            T500 130 T750 130 T1000 130
-            V220 H0Z"
-            fill="url(#blue)" opacity=".65"/>
-
-    </svg>
-
-</div>
+</main>
 
 <script src="assets/js/i18n.js?v=4"></script>
 <script src="assets/js/auth-language.js?v=1"></script>
+
 </body>
 </html>
-

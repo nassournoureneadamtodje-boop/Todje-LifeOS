@@ -149,8 +149,36 @@ session_regenerate_id(true);
 <link rel="manifest" href="/manifest.json?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/todje-180-v3.png">
 <link rel="icon" type="image/png" href="/assets/icons/todje-192-v3.png">
+
+
+
+<style id="todje-back-navigation">
+.todje-back-home {
+    display: block;
+    text-align: center;
+    margin: 24px auto 0;
+    padding: 10px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+}
+
+.todje-back-home:hover {
+    color: #2563eb;
+}
+
+.todje-dark .todje-back-home {
+    color: #94a3b8;
+}
+</style>
 </head>
 <body class="login-page">
+
+
+
 
 <div class="login-card">
     <a class="brand" href="home.php">
@@ -245,5 +273,7 @@ if(password){
 </script>
 <script src="assets/js/i18n.js?v=4"></script>
 <script src="assets/js/auth-language.js?v=1"></script>
+
+
 </body>
 </html>
