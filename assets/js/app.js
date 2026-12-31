@@ -761,7 +761,7 @@ function calendar(){
 
         ${data.tasks.map((t,i)=>
             t.date===selectedDate?taskItem(t,i):""
-        ).join("") || "No scheduled tasks."}
+        ).join("") || `<p class="muted todje-calendar-empty">${esc(tj("No scheduled tasks."))}</p>`}
     </div>
 
     <div class="card">

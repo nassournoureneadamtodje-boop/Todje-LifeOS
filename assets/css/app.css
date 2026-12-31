@@ -5518,3 +5518,11 @@ html.todje-dark :is(
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
 }
+
+.todje-calendar-empty {
+    padding: 24px 12px;
+    text-align: center;
+    line-height: 1.6;
+    border: 1px dashed currentColor;
+    border-radius: 12px;
+}
