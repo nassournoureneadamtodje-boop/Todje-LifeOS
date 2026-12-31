@@ -5497,3 +5497,12 @@ html.todje-dark :is(
         min-height: 44px;
     }
 }
+
+/* Accessible keyboard navigation */
+.calendar button:focus-visible,
+.calendar-header button:focus-visible,
+.todj-action:focus-visible,
+.todj-activity-row input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
