@@ -751,7 +751,7 @@ function calendar(){
 
         <div class="daily-progress">
             <strong>${completed} / ${planned.length} scheduled tasks completed</strong>
-            <div class="progress">
+            <div class="progress" role="progressbar" aria-label="Scheduled task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${planned.length?Math.round(completed/planned.length*100):0}">
                 <span style="width:${planned.length?completed/planned.length*100:0}%"></span>
             </div>
             <p>${activityCount(selectedDate)} activities recorded for this date.</p>
