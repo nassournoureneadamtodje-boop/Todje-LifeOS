@@ -5506,3 +5506,15 @@ html.todje-dark :is(
     outline: 2px solid #2563eb;
     outline-offset: 3px;
 }
+
+/* Activity description readability */
+.todj-activity-info p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.todj-activity-info small {
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+}
