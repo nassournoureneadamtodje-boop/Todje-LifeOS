@@ -5526,3 +5526,16 @@ html.todje-dark :is(
     border: 1px dashed currentColor;
     border-radius: 12px;
 }
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .todj-activity-row,
+    .todj-activity-row *,
+    .calendar button,
+    .calendar-header button,
+    .daily-progress .progress span {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
