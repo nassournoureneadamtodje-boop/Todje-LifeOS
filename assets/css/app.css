@@ -5464,3 +5464,15 @@ html.todje-dark :is(
 .todj-activity-row input[type="checkbox"] {
     accent-color: #2563eb;
 }
+
+/* Calendar navigation controls */
+.calendar-header button {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+}
+
+.calendar-header strong {
+    text-align: center;
+    font-weight: 700;
+}
