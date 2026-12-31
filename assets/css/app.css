@@ -5453,3 +5453,14 @@ html.todje-dark :is(
     }
 }
 
+
+/* Completed activity feedback */
+.todj-activity-row:has(input[type="checkbox"]:checked)
+.todj-activity-info strong {
+    text-decoration: line-through;
+    opacity: .65;
+}
+
+.todj-activity-row input[type="checkbox"] {
+    accent-color: #2563eb;
+}
