@@ -5476,3 +5476,24 @@ html.todje-dark :is(
     text-align: center;
     font-weight: 700;
 }
+
+/* Responsive activity content */
+.todj-activity-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .todj-activity-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .todj-activity-info {
+        flex: 1 1 60%;
+    }
+
+    .todj-activity-row .todj-action {
+        min-height: 44px;
+    }
+}
