@@ -183,9 +183,9 @@ function calendar(){
     }
     return `<div class="card">
     <div class="calendar-header">
-    <button class="secondary" onclick="moveMonth(-1)">&#8249;</button>
+    <button class="secondary" aria-label="Previous month" onclick="moveMonth(-1)">&#8249;</button>
     <strong>${calendarDate.toLocaleDateString(TodjeI18n.locale(),{month:"long",year:"numeric"})}</strong>
-    <button class="secondary" onclick="moveMonth(1)">&#8250;</button></div>
+    <button class="secondary" aria-label="Next month" onclick="moveMonth(1)">&#8250;</button></div>
     <div class="calendar">
     ${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="weekday">${esc(tj(d))}</div>`).join("")}
     ${days}</div></div>
@@ -732,11 +732,11 @@ function calendar(){
     return activityHeatmap()+`
     <div class="card">
         <div class="calendar-header">
-            <button class="secondary" onclick="moveMonth(-1)">&#8249;</button>
+            <button class="secondary" aria-label="Previous month" onclick="moveMonth(-1)">&#8249;</button>
             <strong>${calendarDate.toLocaleDateString(TodjeI18n.locale(),{
                 month:"long",year:"numeric"
             })}</strong>
-            <button class="secondary" onclick="moveMonth(1)">&#8250;</button>
+            <button class="secondary" aria-label="Next month" onclick="moveMonth(1)">&#8250;</button>
         </div>
 
         <div class="calendar">
@@ -2940,14 +2940,14 @@ calendar=function(){
         <div class="card">
             <div class="planner-heading">
                 <button class="secondary"
-                    onclick="moveMonth(-1)">&#8249;</button>
+                    aria-label="Previous month" onclick="moveMonth(-1)">&#8249;</button>
 
                 <h3>${first.toLocaleDateString(TodjeI18n.locale(),{
                     month:"long",year:"numeric"
                 })}</h3>
 
                 <button class="secondary"
-                    onclick="moveMonth(1)">&#8250;</button>
+                    aria-label="Next month" onclick="moveMonth(1)">&#8250;</button>
             </div>
 
             <div class="todj-calendar-grid">
@@ -3010,14 +3010,14 @@ calendar=function(){
         <div class="card">
             <div class="planner-heading">
                 <button class="secondary"
-                    onclick="moveMonth(-1)">&#8249;</button>
+                    aria-label="Previous month" onclick="moveMonth(-1)">&#8249;</button>
 
                 <h3>${first.toLocaleDateString(TodjeI18n.locale(),{
                     month:"long",year:"numeric"
                 })}</h3>
 
                 <button class="secondary"
-                    onclick="moveMonth(1)">&#8250;</button>
+                    aria-label="Next month" onclick="moveMonth(1)">&#8250;</button>
             </div>
 
             <div class="todj-calendar-grid">
