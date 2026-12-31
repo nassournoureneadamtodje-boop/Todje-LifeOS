@@ -2807,7 +2807,7 @@ function todjActivityRow(t,date,editable=true){
 
     return `
         <div class="todj-activity-row">
-            <input type="checkbox"
+            <input type="checkbox" aria-label="Toggle activity completion"
                 ${t.done?"checked":""}
                 ${!editable||date>dateKey()?"disabled":""}
                 onclick='${toggle}'>
