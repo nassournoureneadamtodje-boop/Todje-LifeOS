@@ -1225,7 +1225,12 @@ function focusTimer(){
         <h3>Focus session</h3>
         <p class="muted">Track time spent on any productive activity.</p>
 
-        <div id="focus-clock">${timerFormat(elapsedSeconds())}</div>
+        <div id="focus-clock" role="timer">${timerFormat(elapsedSeconds())}</div>
+        <p class="muted">
+            ${esc(tj(data.timer
+                ?data.timer.startedAt?"Running":"Paused"
+                :"Ready to focus"))}
+        </p>
 
         ${data.timer?`
             <h3>${esc(data.timer.title)}</h3>
