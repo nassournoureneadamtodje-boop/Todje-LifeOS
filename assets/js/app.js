@@ -3242,7 +3242,9 @@ function todjSearchJournal(query=""){
             .includes(String(query||"").trim().toLowerCase()))
         .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 
-    target.innerHTML=entries.map(j=>`
+    target.innerHTML=`<p class="muted" role="status">
+        ${entries.length} ${esc(tj("reflections found"))}
+    </p>`+(entries.map(j=>`
         <div class="todj-journal-entry">
             <small>${esc(j.date||"")}</small>
             <h3>${esc(j.title||"Daily reflection")}</h3>
@@ -3253,7 +3255,7 @@ function todjSearchJournal(query=""){
                 ${esc(tj("Delete"))}
             </button>
         </div>
-    `).join("")||"<p>No reflections found.</p>";
+    `).join("")||"<p>No reflections found.</p>");
 }
 
 function todjDeleteJournal(index){
