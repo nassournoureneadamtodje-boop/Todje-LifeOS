@@ -2524,6 +2524,8 @@ function createTodjGoal(e){
 function updateTodjGoal(index,value){
     const g=data.goals[index];
 
+    if(!g || !Number.isFinite(Number(value))) return;
+
     g.progress=Math.max(0,Math.min(100,Number(value)));
     g.done=g.progress===100;
 
