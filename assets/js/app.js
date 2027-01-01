@@ -1258,6 +1258,12 @@ function focusTimer(){
 
     <div class="card">
         <h3>Focus history</h3>
+        <p class="muted">
+            ${esc(tj("Total focus time"))}:
+            <strong>${timerFormat(data.focusSessions.reduce(
+                (total,s)=>total+Math.max(0,Number(s.seconds)||0),0
+            ))}</strong>
+        </p>
 
         ${data.focusSessions.slice().reverse().map(s=>`
             <div class="item">
