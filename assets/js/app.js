@@ -3236,8 +3236,10 @@ function todjSearchJournal(query=""){
     if(!target)return;
 
     const entries=data.journal.map((j,i)=>({...j,index:i}))
-        .filter(j=>JSON.stringify(j).toLowerCase()
-            .includes(query.toLowerCase()))
+        .filter(j=>[j.title,j.body,j.content,j.date]
+            .map(v=>String(v||"").toLowerCase())
+            .join(" ")
+            .includes(String(query||"").trim().toLowerCase()))
         .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 
     target.innerHTML=entries.map(j=>`
