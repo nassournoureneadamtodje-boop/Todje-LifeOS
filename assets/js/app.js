@@ -2530,8 +2530,8 @@ function updateTodjGoal(index,value){
     g.done=g.progress===100;
 
     if(g.done){
-        g.completedDate=dateKey();
-        g.completedAt=new Date().toISOString();
+        g.completedDate=g.completedDate||dateKey();
+        g.completedAt=g.completedAt||new Date().toISOString();
     }else{
         delete g.completedDate;
         delete g.completedAt;
