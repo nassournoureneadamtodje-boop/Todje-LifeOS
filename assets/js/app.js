@@ -1266,6 +1266,8 @@ function focusTimer(){
 function startFocus(e){
     e.preventDefault();
 
+    if(data.timer) return;
+
     const values=Object.fromEntries(new FormData(e.target));
     values.title=String(values.title||"").trim();
 
