@@ -2506,7 +2506,8 @@ function createTodjGoal(e){
 
     const v=Object.fromEntries(new FormData(e.target));
 
-    if(!v.title.trim()) return;
+    v.title=String(v.title||"").trim();
+    if(!v.title) return;
 
     data.goals.push({
         ...v,
