@@ -1266,8 +1266,16 @@ function focusTimer(){
 function startFocus(e){
     e.preventDefault();
 
+    const values=Object.fromEntries(new FormData(e.target));
+    values.title=String(values.title||"").trim();
+
+    if(!values.title){
+        alert(tj("Please enter an activity name."));
+        return;
+    }
+
     data.timer={
-        ...Object.fromEntries(new FormData(e.target)),
+        ...values,
         startedAt:Date.now(),
         elapsed:0
     };
